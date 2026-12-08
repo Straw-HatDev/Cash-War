@@ -25,7 +25,7 @@ export function NotSundayPopup({ isOpen, onClose }: NotSundayPopupProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-3.5 backdrop-blur-md sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -34,9 +34,9 @@ export function NotSundayPopup({ isOpen, onClose }: NotSundayPopupProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="not-sunday-title"
-        className="relative w-full max-w-xl overflow-hidden rounded-[30px] bg-gradient-to-r from-amber-400 via-pink-500 to-cyan-400 p-[2px] shadow-[0_0_70px_rgba(245,185,66,0.35),0_0_90px_rgba(236,72,153,0.25)]"
+        className="relative my-auto max-h-[calc(100dvh-1.75rem)] w-full max-w-xl overflow-y-auto rounded-[30px] bg-gradient-to-r from-amber-400 via-pink-500 to-cyan-400 p-[2px] shadow-[0_0_70px_rgba(245,185,66,0.35),0_0_90px_rgba(236,72,153,0.25)]"
       >
-        <div className="relative rounded-[28px] bg-[#080b14] px-6 py-8 text-center sm:px-10 sm:py-10">
+        <div className="relative rounded-[28px] bg-[#080b14] px-5 py-7 text-center sm:px-10 sm:py-10">
           <button
             type="button"
             onClick={onClose}
@@ -52,7 +52,7 @@ export function NotSundayPopup({ isOpen, onClose }: NotSundayPopupProps) {
 
           <h2
             id="not-sunday-title"
-            className="font-display bg-gradient-to-r from-amber-300 via-rose-400 to-cyan-300 bg-clip-text text-3xl font-black uppercase leading-tight tracking-tight text-transparent drop-shadow-[0_0_24px_rgba(245,185,66,0.3)] sm:text-5xl"
+            className="font-display bg-gradient-to-r from-amber-300 via-rose-400 to-cyan-300 bg-clip-text text-2xl font-black uppercase leading-tight tracking-tight text-transparent drop-shadow-[0_0_24px_rgba(245,185,66,0.3)] sm:text-5xl"
           >
             ITS NOT SUNDAY, KEEP GRINDING SON!!
           </h2>
@@ -63,7 +63,7 @@ export function NotSundayPopup({ isOpen, onClose }: NotSundayPopupProps) {
               Northern Ireland Time:{" "}
               <strong className="text-white">{niTime.formattedTime}</strong>
             </span>
-            <span className="text-slate-500">•</span>
+            <span className="hidden text-slate-500 sm:inline">•</span>
             <span className="text-amber-300">Opens Sunday 00:00–23:59</span>
           </div>
 
@@ -71,7 +71,7 @@ export function NotSundayPopup({ isOpen, onClose }: NotSundayPopupProps) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-2xl bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300 px-7 py-3 text-sm font-black uppercase tracking-wider text-slate-950 shadow-[0_0_28px_rgba(245,185,66,0.35)] transition hover:brightness-110 active:scale-[0.98]"
+              className="w-full rounded-2xl bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300 px-7 py-3 text-sm font-black uppercase tracking-wider text-slate-950 shadow-[0_0_28px_rgba(245,185,66,0.35)] transition hover:brightness-110 active:scale-[0.98] sm:w-auto"
             >
               Back to the Grind
             </button>

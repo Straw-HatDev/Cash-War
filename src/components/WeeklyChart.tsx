@@ -41,12 +41,12 @@ function ChartTooltip({ active, payload, mode }: CustomTooltipProps) {
     mode === "cumulative" ? point.dylanCumulative : point.dylanWeekly;
 
   return (
-    <div className="rounded-2xl border border-white/15 bg-[#090d18]/95 px-4 py-3 shadow-2xl backdrop-blur-md">
+    <div className="max-w-[200px] rounded-2xl border border-white/15 bg-[#090d18]/95 px-3 py-2.5 shadow-2xl backdrop-blur-md">
       <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-amber-300">
         {formatSundayDate(point.date)}
       </p>
       <div className="space-y-1 text-xs">
-        <div className="flex items-center justify-between gap-6">
+        <div className="flex items-center justify-between gap-4">
           <span className="flex items-center gap-1.5 text-sky-300">
             <span className="h-2 w-2 rounded-full bg-sky-400" />
             Luke
@@ -55,7 +55,7 @@ function ChartTooltip({ active, payload, mode }: CustomTooltipProps) {
             {formatGBP(lukeVal)}
           </span>
         </div>
-        <div className="flex items-center justify-between gap-6">
+        <div className="flex items-center justify-between gap-4">
           <span className="flex items-center gap-1.5 text-emerald-300">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
             Dylan
@@ -75,11 +75,11 @@ export function WeeklyChart({ data }: WeeklyChartProps) {
   return (
     <section
       aria-label="Weekly Earnings Progress"
-      className="rounded-3xl border border-white/10 bg-[#0d121f]/90 p-5 sm:p-6"
+      className="rounded-3xl border border-white/10 bg-[#0d121f]/90 p-4 sm:p-6"
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-300">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-300">
             <TrendingUp className="h-4 w-4" />
           </div>
           <div>
@@ -94,7 +94,7 @@ export function WeeklyChart({ data }: WeeklyChartProps) {
           </div>
         </div>
 
-        <div className="flex items-center rounded-xl border border-white/10 bg-[#070a12] p-1 text-xs font-semibold">
+        <div className="grid w-full grid-cols-2 items-center rounded-xl border border-white/10 bg-[#070a12] p-1 text-xs font-semibold sm:flex sm:w-auto">
           <button
             type="button"
             onClick={() => setMode("cumulative")}
@@ -121,16 +121,16 @@ export function WeeklyChart({ data }: WeeklyChartProps) {
       </div>
 
       {data.length === 0 ? (
-        <div className="flex h-[260px] items-center justify-center rounded-2xl border border-dashed border-white/10 text-sm text-slate-400">
+        <div className="flex h-[240px] items-center justify-center rounded-2xl border border-dashed border-white/10 px-4 text-center text-sm text-slate-400 sm:h-[260px]">
           Log your first Sunday update to plot the momentum chart.
         </div>
       ) : (
-        <div className="h-[280px] w-full sm:h-[320px]">
+        <div className="h-[240px] w-full sm:h-[320px]">
           <ResponsiveContainer width="100%" height="100%">
             {mode === "cumulative" ? (
               <AreaChart
                 data={data}
-                margin={{ top: 10, right: 12, left: 4, bottom: 0 }}
+                margin={{ top: 10, right: 8, left: -4, bottom: 0 }}
               >
                 <defs>
                   <linearGradient id="lukeFill" x1="0" y1="0" x2="0" y2="1">
@@ -150,17 +150,19 @@ export function WeeklyChart({ data }: WeeklyChartProps) {
                 <XAxis
                   dataKey="label"
                   stroke="#64748b"
-                  tick={{ fill: "#94a3b8", fontSize: 12 }}
+                  tick={{ fill: "#94a3b8", fontSize: 11 }}
+                  interval="preserveStartEnd"
+                  minTickGap={20}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
                   stroke="#64748b"
-                  tick={{ fill: "#94a3b8", fontSize: 12 }}
+                  tick={{ fill: "#94a3b8", fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                   tickFormatter={(value: number) => `£${value}`}
-                  width={60}
+                  width={48}
                 />
                 <Tooltip content={<ChartTooltip mode="cumulative" />} />
                 <Area
@@ -185,7 +187,7 @@ export function WeeklyChart({ data }: WeeklyChartProps) {
             ) : (
               <BarChart
                 data={data}
-                margin={{ top: 10, right: 12, left: 4, bottom: 0 }}
+                margin={{ top: 10, right: 8, left: -4, bottom: 0 }}
               >
                 <CartesianGrid
                   strokeDasharray="3 3"
@@ -195,17 +197,19 @@ export function WeeklyChart({ data }: WeeklyChartProps) {
                 <XAxis
                   dataKey="label"
                   stroke="#64748b"
-                  tick={{ fill: "#94a3b8", fontSize: 12 }}
+                  tick={{ fill: "#94a3b8", fontSize: 11 }}
+                  interval="preserveStartEnd"
+                  minTickGap={20}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
                   stroke="#64748b"
-                  tick={{ fill: "#94a3b8", fontSize: 12 }}
+                  tick={{ fill: "#94a3b8", fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                   tickFormatter={(value: number) => `£${value}`}
-                  width={60}
+                  width={48}
                 />
                 <Tooltip content={<ChartTooltip mode="weekly" />} />
                 <Bar

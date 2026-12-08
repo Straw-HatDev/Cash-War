@@ -300,12 +300,12 @@ export function StartupSlotMachine() {
       </button>
 
       {/* Top Branding */}
-      <div className="relative z-10 mb-5 text-center sm:mb-7">
-        <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-300">
+      <div className="relative z-10 mb-3 text-center sm:mb-7">
+        <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-amber-300 sm:px-3 sm:text-[11px] sm:tracking-[0.22em]">
           <Crown className="h-3.5 w-3.5 text-amber-300" />
           Luke vs. Dylan • £ GBP Arena
         </div>
-        <h1 className="font-display bg-gradient-to-b from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-4xl font-black uppercase tracking-[0.14em] text-transparent drop-shadow-[0_0_25px_rgba(245,185,66,0.35)] sm:text-6xl">
+        <h1 className="font-display bg-gradient-to-b from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-3xl font-black uppercase tracking-[0.14em] text-transparent drop-shadow-[0_0_25px_rgba(245,185,66,0.35)] sm:text-6xl">
           CASH WAR
         </h1>
       </div>
@@ -313,11 +313,11 @@ export function StartupSlotMachine() {
       {/* Slot Machine + Mechanical Lever Container */}
       <div
         ref={machineRef}
-        className="relative z-10 flex items-center justify-center pr-8 sm:pr-12"
+        className="relative z-10 flex items-center justify-center pl-3 sm:pl-4"
       >
         {/* Main Cabinet */}
         <div
-          className={`relative w-[285px] rounded-[28px] border-2 p-3.5 shadow-2xl transition-all duration-300 sm:w-[430px] sm:p-5 ${
+          className={`relative w-[min(260px,calc(100vw-72px))] rounded-[28px] border-2 p-3.5 shadow-2xl transition-all duration-300 sm:w-[430px] sm:p-5 ${
             jackpotHit
               ? "border-amber-300 bg-gradient-to-b from-[#231b0d] via-[#121624] to-[#0a0d16] shadow-[0_0_70px_rgba(245,185,66,0.45)]"
               : "border-amber-500/45 bg-gradient-to-b from-[#1a1d2c] via-[#0e1320] to-[#080b13] shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
@@ -441,7 +441,7 @@ export function StartupSlotMachine() {
         {/* Mechanical Lever on the Right Side */}
         <div
           aria-hidden="true"
-          className="relative -ml-0.5 flex h-[175px] w-11 items-center sm:h-[225px] sm:w-14"
+          className="relative -ml-0.5 flex h-[160px] w-9 items-center sm:h-[225px] sm:w-14"
         >
           {/* Side mounting bracket */}
           <div className="h-14 w-3.5 rounded-r-xl border border-l-0 border-amber-400/40 bg-gradient-to-r from-slate-700 to-slate-500 shadow-lg sm:h-16 sm:w-4" />
@@ -484,7 +484,7 @@ export function StartupSlotMachine() {
       />
 
       {/* Copyright Line fixed near bottom */}
-      <p className="pointer-events-none fixed bottom-5 left-1/2 z-30 -translate-x-1/2 text-xs font-medium tracking-[0.14em] text-slate-400/85">
+      <p className="pointer-events-none fixed bottom-3 left-1/2 z-30 -translate-x-1/2 text-xs font-medium tracking-[0.14em] text-slate-400/85 sm:bottom-5">
         © Chief Logic
       </p>
     </div>

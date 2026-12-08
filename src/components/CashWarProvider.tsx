@@ -156,7 +156,7 @@ export function CashWarProvider({ children }: { children: ReactNode }) {
       {toast && (
         <div
           role="status"
-          className={`fixed bottom-5 right-5 z-50 rounded-xl border px-4 py-2.5 text-sm font-semibold shadow-2xl backdrop-blur-md transition ${
+          className={`fixed bottom-4 left-4 right-4 z-50 rounded-xl border px-4 py-2.5 text-center text-sm font-semibold shadow-2xl backdrop-blur-md transition sm:bottom-5 sm:left-auto sm:right-5 sm:max-w-sm sm:text-left ${
             toast.variant === "error"
               ? "border-rose-400/40 bg-rose-950/90 text-rose-100"
               : "border-emerald-400/40 bg-emerald-950/90 text-emerald-100"

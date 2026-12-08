@@ -14,13 +14,14 @@
   html {
     color-scheme: dark;
     background-color: var(--bg-obsidian);
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--bg-obsidian);
     color: #f8fafc;
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 

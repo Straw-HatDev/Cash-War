@@ -84,13 +84,13 @@ export function UpdateFeed({ entries }: UpdateFeedProps) {
         type="button"
         onClick={() => setIsExpanded((prev) => !prev)}
         aria-expanded={isExpanded}
-        className="flex w-full items-center justify-between gap-4 p-5 text-left transition hover:bg-white/[0.025] sm:p-6"
+        className="flex w-full items-center justify-between gap-3 p-4 text-left transition hover:bg-white/[0.025] sm:gap-4 sm:p-6"
       >
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-300">
             <History className="h-4 w-4" />
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-display text-lg font-bold text-white sm:text-xl">
                 Logs
@@ -107,8 +107,11 @@ export function UpdateFeed({ entries }: UpdateFeedProps) {
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-[#070a12] px-3 py-2 text-xs font-semibold text-amber-300">
-          <span>{isExpanded ? "Hide Logs" : "Show Logs"}</span>
+        <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/10 bg-[#070a12] px-2.5 py-1.5 text-xs font-semibold text-amber-300 sm:gap-2 sm:px-3 sm:py-2">
+          <span className="hidden sm:inline">
+            {isExpanded ? "Hide Logs" : "Show Logs"}
+          </span>
+          <span className="sm:hidden">{isExpanded ? "Hide" : "Show"}</span>
           <ChevronDown
             className={`h-4 w-4 transition-transform duration-200 ${
               isExpanded ? "rotate-180" : ""
@@ -118,7 +121,7 @@ export function UpdateFeed({ entries }: UpdateFeedProps) {
       </button>
 
       {isExpanded && (
-        <div className="border-t border-white/10 p-5 sm:p-6">
+        <div className="border-t border-white/10 p-4 sm:p-6">
           {/* Filter Tabs & Optional Sample Cleanup */}
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -129,7 +132,7 @@ export function UpdateFeed({ entries }: UpdateFeedProps) {
                     key={tab.id}
                     type="button"
                     onClick={() => setFilter(tab.id)}
-                    className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition sm:gap-2 sm:px-3.5 sm:py-2 sm:text-sm ${
                       active
                         ? "border-amber-400/50 bg-amber-400/15 text-amber-200"
                         : "border-white/10 bg-[#070a12] text-slate-400 hover:border-white/20 hover:text-white"
@@ -205,7 +208,7 @@ export function UpdateFeed({ entries }: UpdateFeedProps) {
             return (
               <article
                 key={entry.id}
-                className="group rounded-2xl border border-white/10 bg-[#070a12]/80 p-4 transition hover:border-white/20 sm:p-5"
+                className="group rounded-2xl border border-white/10 bg-[#070a12]/80 p-3.5 transition hover:border-white/20 sm:p-5"
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0 flex-1 space-y-2">
@@ -237,13 +240,13 @@ export function UpdateFeed({ entries }: UpdateFeedProps) {
                       )}
                     </div>
 
-                    <p className="text-sm leading-relaxed text-slate-200">
+                    <p className="break-words text-sm leading-relaxed text-slate-200">
                       {entry.note}
                     </p>
                   </div>
 
                   {/* Amounts + Edit/Delete Controls */}
-                  <div className="flex items-center justify-between gap-4 border-t border-white/5 pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
+                  <div className="flex shrink-0 items-center justify-between gap-4 border-t border-white/5 pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
                     <div className="sm:text-right">
                       <p className="font-mono-num text-lg font-bold text-amber-300 sm:text-xl">
                         +{formatGBP(entry.amount)}
@@ -258,7 +261,7 @@ export function UpdateFeed({ entries }: UpdateFeedProps) {
                         type="button"
                         onClick={() => openEditModal(entry)}
                         aria-label={`Edit ${entry.brother} update from ${entry.sundayDate}`}
-                        className="rounded-lg border border-white/10 bg-white/[0.04] p-2 text-slate-300 transition hover:border-amber-400/40 hover:bg-amber-400/10 hover:text-amber-200"
+                        className="rounded-lg border border-white/10 bg-white/[0.04] p-2.5 text-slate-300 transition hover:border-amber-400/40 hover:bg-amber-400/10 hover:text-amber-200 sm:p-2"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
@@ -268,7 +271,7 @@ export function UpdateFeed({ entries }: UpdateFeedProps) {
                           type="button"
                           onClick={() => setConfirmDeleteId(entry.id)}
                           aria-label={`Delete ${entry.brother} update from ${entry.sundayDate}`}
-                          className="rounded-lg border border-white/10 bg-white/[0.04] p-2 text-slate-300 transition hover:border-rose-400/40 hover:bg-rose-400/10 hover:text-rose-200"
+                          className="rounded-lg border border-white/10 bg-white/[0.04] p-2.5 text-slate-300 transition hover:border-rose-400/40 hover:bg-rose-400/10 hover:text-rose-200 sm:p-2"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>

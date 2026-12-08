@@ -101,7 +101,7 @@ export function SundayUpdateModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/75 p-3.5 backdrop-blur-sm sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) closeModal();
       }}
@@ -110,7 +110,7 @@ export function SundayUpdateModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="sunday-modal-title"
-        className="relative w-full max-w-lg rounded-3xl border border-amber-400/25 bg-[#0d121f] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.85)] sm:p-7"
+        className="relative my-auto max-h-[calc(100dvh-1.75rem)] w-full max-w-lg overflow-y-auto rounded-3xl border border-amber-400/25 bg-[#0d121f] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.85)] sm:p-7"
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
@@ -185,7 +185,7 @@ export function SundayUpdateModal() {
                   required
                   value={sundayDate}
                   onChange={(e) => setSundayDate(e.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-[#070a12] py-2.5 pl-10 pr-3 text-sm text-white outline-none transition focus:border-amber-400"
+                  className="w-full min-w-0 appearance-none rounded-xl border border-white/15 bg-[#070a12] py-2.5 pl-10 pr-3 text-base text-white outline-none transition focus:border-amber-400 sm:text-sm"
                 />
               </div>
             </div>
@@ -210,7 +210,7 @@ export function SundayUpdateModal() {
                   placeholder="0.00"
                   value={amountInput}
                   onChange={(e) => setAmountInput(e.target.value)}
-                  className="font-mono-num w-full rounded-xl border border-white/15 bg-[#070a12] py-2.5 pl-8 pr-3 text-sm font-semibold text-white outline-none transition placeholder:text-slate-600 focus:border-amber-400"
+                  className="font-mono-num w-full rounded-xl border border-white/15 bg-[#070a12] py-2.5 pl-8 pr-3 text-base font-semibold text-white outline-none transition placeholder:text-slate-600 focus:border-amber-400 sm:text-sm"
                 />
               </div>
             </div>
@@ -231,7 +231,7 @@ export function SundayUpdateModal() {
               placeholder="Explain the hustle, build, freelance gig, or flip you figured out yourself (no jobs, no trading)..."
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="w-full rounded-xl border border-white/15 bg-[#070a12] px-3.5 py-2.5 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-amber-400"
+              className="w-full rounded-xl border border-white/15 bg-[#070a12] px-3.5 py-2.5 text-base text-white outline-none transition placeholder:text-slate-500 focus:border-amber-400 sm:text-sm"
             />
           </div>
 
@@ -241,18 +241,18 @@ export function SundayUpdateModal() {
             </div>
           )}
 
-          <div className="flex items-center justify-end gap-3 pt-2">
+          <div className="flex flex-col-reverse gap-2.5 pt-2 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
             <button
               type="button"
               onClick={closeModal}
-              className="rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-slate-300 transition hover:bg-white/5 hover:text-white"
+              className="w-full rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-slate-300 transition hover:bg-white/5 hover:text-white sm:w-auto"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 px-5 py-2.5 text-sm font-extrabold text-slate-950 shadow-[0_0_24px_rgba(245,185,66,0.35)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 px-5 py-2.5 text-sm font-extrabold text-slate-950 shadow-[0_0_24px_rgba(245,185,66,0.35)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               {submitting
                 ? "Saving..."

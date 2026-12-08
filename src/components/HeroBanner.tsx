@@ -42,7 +42,7 @@ export function HeroBanner({ summary }: HeroBannerProps) {
         </div>
 
         <div
-          className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold tracking-wide sm:text-sm ${
+          className={`inline-flex max-w-full items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-bold tracking-wide sm:px-4 sm:text-sm ${
             isTie
               ? "border-white/20 bg-white/5 text-slate-200"
               : "border-amber-400/45 bg-amber-400/12 text-amber-200 shadow-[0_0_24px_rgba(245,185,66,0.2)]"
@@ -50,12 +50,12 @@ export function HeroBanner({ summary }: HeroBannerProps) {
         >
           {isTie ? (
             <>
-              <Swords className="h-4 w-4 text-amber-300" />
+              <Swords className="h-4 w-4 shrink-0 text-amber-300" />
               <span>Dead Heat — Tied at {formatGBP(lukeTotal)}</span>
             </>
           ) : (
             <>
-              <Crown className="h-4 w-4 text-amber-300" />
+              <Crown className="h-4 w-4 shrink-0 text-amber-300" />
               <span>
                 {leader} is winning by{" "}
                 <strong className="font-mono-num text-amber-300">
@@ -77,12 +77,12 @@ export function HeroBanner({ summary }: HeroBannerProps) {
               : "border-sky-400/20 bg-gradient-to-br from-[#0e1526] to-[#090d17]"
           }`}
         >
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-400/40 bg-sky-400/15 font-display text-xl font-black text-sky-300">
+          <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-sky-400/40 bg-sky-400/15 font-display text-lg font-black text-sky-300 sm:h-12 sm:w-12 sm:text-xl">
                 L
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
                     Luke
@@ -104,8 +104,8 @@ export function HeroBanner({ summary }: HeroBannerProps) {
             </div>
 
             {lukeLeading && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/60 bg-amber-400/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-amber-200 shadow-[0_0_16px_rgba(245,185,66,0.3)]">
-                <Crown className="h-3.5 w-3.5 text-amber-300" />
+              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-amber-300/60 bg-amber-400/15 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-amber-200 shadow-[0_0_16px_rgba(245,185,66,0.3)] sm:gap-1.5 sm:px-3 sm:text-[11px] sm:tracking-[0.12em]">
+                <Crown className="h-3.5 w-3.5 shrink-0 text-amber-300" />
                 Current Leader
               </span>
             )}
@@ -116,13 +116,13 @@ export function HeroBanner({ summary }: HeroBannerProps) {
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
                 All-Time Earned
               </p>
-              <p className="font-mono-num mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <p className="font-mono-num mt-1 text-2xl font-bold tracking-tight text-white sm:text-4xl">
                 {formatGBP(lukeTotal)}
               </p>
             </div>
 
             {lukeLatest !== null && (
-              <div className="rounded-xl border border-sky-400/20 bg-sky-400/10 px-3 py-1.5 text-right">
+              <div className="rounded-xl border border-sky-400/20 bg-sky-400/10 px-3 py-1.5 text-left sm:text-right">
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-sky-300/80">
                   Latest Sunday
                 </p>
@@ -142,12 +142,12 @@ export function HeroBanner({ summary }: HeroBannerProps) {
               : "border-emerald-400/20 bg-gradient-to-br from-[#0d191b] to-[#090d17]"
           }`}
         >
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-400/40 bg-emerald-400/15 font-display text-xl font-black text-emerald-300">
+          <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/40 bg-emerald-400/15 font-display text-lg font-black text-emerald-300 sm:h-12 sm:w-12 sm:text-xl">
                 D
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
                     Dylan
@@ -169,8 +169,8 @@ export function HeroBanner({ summary }: HeroBannerProps) {
             </div>
 
             {dylanLeading && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/60 bg-amber-400/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-amber-200 shadow-[0_0_16px_rgba(245,185,66,0.3)]">
-                <Crown className="h-3.5 w-3.5 text-amber-300" />
+              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-amber-300/60 bg-amber-400/15 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-amber-200 shadow-[0_0_16px_rgba(245,185,66,0.3)] sm:gap-1.5 sm:px-3 sm:text-[11px] sm:tracking-[0.12em]">
+                <Crown className="h-3.5 w-3.5 shrink-0 text-amber-300" />
                 Current Leader
               </span>
             )}
@@ -181,13 +181,13 @@ export function HeroBanner({ summary }: HeroBannerProps) {
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
                 All-Time Earned
               </p>
-              <p className="font-mono-num mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <p className="font-mono-num mt-1 text-2xl font-bold tracking-tight text-white sm:text-4xl">
                 {formatGBP(dylanTotal)}
               </p>
             </div>
 
             {dylanLatest !== null && (
-              <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-right">
+              <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-left sm:text-right">
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-300/80">
                   Latest Sunday
                 </p>
@@ -202,9 +202,9 @@ export function HeroBanner({ summary }: HeroBannerProps) {
 
       {/* Tug-of-War Progress Bar */}
       <div className="rounded-2xl border border-white/10 bg-[#0d121f]/90 p-4 sm:p-5">
-        <div className="mb-2.5 flex items-center justify-between text-xs font-semibold">
-          <div className="flex items-center gap-2 text-sky-300">
-            <span className="h-2.5 w-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
+        <div className="mb-2.5 flex items-center justify-between gap-2 text-[11px] font-semibold sm:text-xs">
+          <div className="flex items-center gap-1.5 text-sky-300 sm:gap-2">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
             <span>
               Luke{" "}
               <span className="font-mono-num text-slate-200">
@@ -218,14 +218,14 @@ export function HeroBanner({ summary }: HeroBannerProps) {
             <span>Tug of War</span>
           </div>
 
-          <div className="flex items-center gap-2 text-emerald-300">
+          <div className="flex items-center gap-1.5 text-emerald-300 sm:gap-2">
             <span>
               Dylan{" "}
               <span className="font-mono-num text-slate-200">
                 ({dylanPct.toFixed(1)}%)
               </span>
             </span>
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
           </div>
         </div>
 

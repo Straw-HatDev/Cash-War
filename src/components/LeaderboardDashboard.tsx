@@ -42,8 +42,8 @@ export function LeaderboardDashboard({
       <UpdateFeed entries={summary.feedEntries} />
 
       {/* Subtle Storage Indicator */}
-      <div className="flex items-center justify-end gap-2 text-[11px] text-slate-500">
-        <Database className="h-3.5 w-3.5 text-slate-500" />
+      <div className="flex items-center justify-center gap-2 text-center text-[11px] text-slate-500 sm:justify-end sm:text-right">
+        <Database className="h-3.5 w-3.5 shrink-0 text-slate-500" />
         <span>
           Persistence:{" "}
           {activeMode === "neon"

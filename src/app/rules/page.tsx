@@ -18,12 +18,12 @@ export default function RulesPage() {
   return (
     <div className="space-y-8 sm:space-y-10">
       {/* Header */}
-      <section className="rounded-3xl border border-amber-400/25 bg-gradient-to-br from-[#17130a] via-[#0d121f] to-[#080b13] p-6 sm:p-9">
+      <section className="rounded-3xl border border-amber-400/25 bg-gradient-to-br from-[#17130a] via-[#0d121f] to-[#080b13] p-5 sm:p-9">
         <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-amber-400/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
           <Scale className="h-3.5 w-3.5" />
           Cash War Charter
         </div>
-        <h1 className="font-display mt-3 text-3xl font-black uppercase tracking-tight text-white sm:text-5xl">
+        <h1 className="font-display mt-3 text-2xl font-black uppercase tracking-tight text-white sm:text-5xl">
           The Official Rules
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -38,7 +38,7 @@ export default function RulesPage() {
         className="grid grid-cols-1 gap-5 md:grid-cols-2"
       >
         {/* Rule 1 */}
-        <article className="rounded-3xl border border-rose-400/25 bg-gradient-to-br from-[#190d14] via-[#0d121f] to-[#080b13] p-6 sm:p-7">
+        <article className="rounded-3xl border border-rose-400/25 bg-gradient-to-br from-[#190d14] via-[#0d121f] to-[#080b13] p-5 sm:p-7">
           <div className="mb-4 flex items-center justify-between">
             <span className="rounded-full border border-rose-400/35 bg-rose-400/15 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-rose-200">
               Rule 1
@@ -75,7 +75,7 @@ export default function RulesPage() {
         </article>
 
         {/* Rule 2 */}
-        <article className="rounded-3xl border border-emerald-400/30 bg-gradient-to-br from-[#0b1b17] via-[#0d121f] to-[#080b13] p-6 sm:p-7">
+        <article className="rounded-3xl border border-emerald-400/30 bg-gradient-to-br from-[#0b1b17] via-[#0d121f] to-[#080b13] p-5 sm:p-7">
           <div className="mb-4 flex items-center justify-between">
             <span className="rounded-full border border-emerald-400/35 bg-emerald-400/15 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-emerald-200">
               Rule 2
@@ -115,7 +115,7 @@ export default function RulesPage() {
       {/* How Scoring Works */}
       <section
         aria-label="How Scoring Works"
-        className="rounded-3xl border border-white/10 bg-[#0d121f]/90 p-6 sm:p-8"
+        className="rounded-3xl border border-white/10 bg-[#0d121f]/90 p-5 sm:p-8"
       >
         <div className="mb-6 flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-amber-400/35 bg-amber-400/10 text-amber-300">
@@ -171,10 +171,10 @@ export default function RulesPage() {
       </section>
 
       {/* Bottom CTA */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#0d121f]/70 p-4 sm:px-6">
+      <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#0d121f]/70 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-white/30 hover:bg-white/5"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-white/30 hover:bg-white/5 sm:w-auto"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Leaderboard
@@ -183,7 +183,7 @@ export default function RulesPage() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 px-5 py-2.5 text-sm font-extrabold text-slate-950 shadow-[0_0_24px_rgba(245,185,66,0.35)] transition hover:brightness-110"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 px-5 py-2.5 text-sm font-extrabold text-slate-950 shadow-[0_0_24px_rgba(245,185,66,0.35)] transition hover:brightness-110 sm:w-auto"
         >
           <Plus className="h-4 w-4 stroke-[2.75]" />
           Log Sunday Update
