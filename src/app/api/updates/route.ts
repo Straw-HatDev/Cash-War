@@ -4,7 +4,10 @@ import {
   createUpdate,
   listUpdates,
 } from "@/db/repository";
-import { validateUpdatePayload } from "@/lib/format";
+import {
+  getNorthernIrelandTimeInfo,
+  validateUpdatePayload,
+} from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +28,14 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
+    const { isSunday } = getNorthernIrelandTimeInfo();
+    if (!isSunday) {
+      return NextResponse.json(
+        { error: "ITS NOT SUNDAY, KEEP GRINDING SON!!" },
+        { status: 403 }
+      );
+    }
+
     const body = await request.json().catch(() => null);
     const parsed = validateUpdatePayload(body);
 

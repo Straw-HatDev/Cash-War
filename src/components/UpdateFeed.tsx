@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Calendar, Pencil, Trash2 } from "lucide-react";
+import { Calendar, ChevronDown, History, Pencil, Trash2 } from "lucide-react";
 import {
   formatGBP,
   formatSundayDate,
@@ -19,6 +19,7 @@ export function UpdateFeed({ entries }: UpdateFeedProps) {
   const { openEditModal, refreshUpdates, showToast, openCreateModal } =
     useCashWar();
 
+  const [isExpanded, setIsExpanded] = useState(false);
   const [filter, setFilter] = useState<FilterTab>("All");
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
   const [confirmClearSamples, setConfirmClearSamples] = useState(false);
@@ -77,81 +78,109 @@ export function UpdateFeed({ entries }: UpdateFeedProps) {
   return (
     <section
       aria-label="Sunday Update Log and History Feed"
-      className="rounded-3xl border border-white/10 bg-[#0d121f]/90 p-5 sm:p-6"
+      className="overflow-hidden rounded-3xl border border-white/10 bg-[#0d121f]/90"
     >
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="font-display text-lg font-bold text-white sm:text-xl">
-            Sunday Update Log
-          </h2>
-          <p className="text-xs text-slate-400">
-            Every check-in with what they figured out — no password needed to log, edit, or delete
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {hasSamples && !confirmClearSamples && (
-            <button
-              type="button"
-              onClick={() => setConfirmClearSamples(true)}
-              className="rounded-xl border border-amber-400/25 bg-amber-400/5 px-3 py-1.5 text-xs font-semibold text-amber-200/90 transition hover:border-amber-400/50 hover:bg-amber-400/15"
-            >
-              Clear Sample Data
-            </button>
-          )}
-
-          {hasSamples && confirmClearSamples && (
-            <div className="flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-950/50 px-2.5 py-1 text-xs">
-              <span className="text-amber-200">Remove samples?</span>
-              <button
-                type="button"
-                disabled={clearingSamples}
-                onClick={handleClearSamples}
-                className="rounded-lg bg-amber-400 px-2 py-0.5 font-bold text-slate-950 hover:brightness-110"
-              >
-                {clearingSamples ? "..." : "Yes"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmClearSamples(false)}
-                className="rounded-lg px-2 py-0.5 text-slate-300 hover:text-white"
-              >
-                No
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Filter Tabs */}
-      <div className="mb-5 flex flex-wrap items-center gap-2">
-        {tabs.map((tab) => {
-          const active = filter === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setFilter(tab.id)}
-              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
-                active
-                  ? "border-amber-400/50 bg-amber-400/15 text-amber-200"
-                  : "border-white/10 bg-[#070a12] text-slate-400 hover:border-white/20 hover:text-white"
-              }`}
-            >
-              <span>{tab.label}</span>
-              <span
-                className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                  active
-                    ? "bg-amber-400/25 text-amber-100"
-                    : "bg-white/5 text-slate-400"
-                }`}
-              >
-                {tab.count}
+      <button
+        type="button"
+        onClick={() => setIsExpanded((prev) => !prev)}
+        aria-expanded={isExpanded}
+        className="flex w-full items-center justify-between gap-4 p-5 text-left transition hover:bg-white/[0.025] sm:p-6"
+      >
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-300">
+            <History className="h-4 w-4" />
+          </div>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+                Logs
+              </h2>
+              <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono-num text-xs font-bold text-slate-300">
+                {entries.length} {entries.length === 1 ? "entry" : "entries"}
               </span>
-            </button>
-          );
-        })}
-      </div>
+            </div>
+            <p className="mt-0.5 text-xs text-slate-400">
+              {isExpanded
+                ? "Click to collapse Sunday check-in history"
+                : "Click to view Sunday check-in history"}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-[#070a12] px-3 py-2 text-xs font-semibold text-amber-300">
+          <span>{isExpanded ? "Hide Logs" : "Show Logs"}</span>
+          <ChevronDown
+            className={`h-4 w-4 transition-transform duration-200 ${
+              isExpanded ? "rotate-180" : ""
+            }`}
+          />
+        </div>
+      </button>
+
+      {isExpanded && (
+        <div className="border-t border-white/10 p-5 sm:p-6">
+          {/* Filter Tabs & Optional Sample Cleanup */}
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              {tabs.map((tab) => {
+                const active = filter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setFilter(tab.id)}
+                    className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+                      active
+                        ? "border-amber-400/50 bg-amber-400/15 text-amber-200"
+                        : "border-white/10 bg-[#070a12] text-slate-400 hover:border-white/20 hover:text-white"
+                    }`}
+                  >
+                    <span>{tab.label}</span>
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                        active
+                          ? "bg-amber-400/25 text-amber-100"
+                          : "bg-white/5 text-slate-400"
+                      }`}
+                    >
+                      {tab.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {hasSamples && !confirmClearSamples && (
+              <button
+                type="button"
+                onClick={() => setConfirmClearSamples(true)}
+                className="rounded-xl border border-amber-400/25 bg-amber-400/5 px-3 py-1.5 text-xs font-semibold text-amber-200/90 transition hover:border-amber-400/50 hover:bg-amber-400/15"
+              >
+                Clear Sample Data
+              </button>
+            )}
+
+            {hasSamples && confirmClearSamples && (
+              <div className="flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-950/50 px-2.5 py-1 text-xs">
+                <span className="text-amber-200">Remove samples?</span>
+                <button
+                  type="button"
+                  disabled={clearingSamples}
+                  onClick={handleClearSamples}
+                  className="rounded-lg bg-amber-400 px-2 py-0.5 font-bold text-slate-950 hover:brightness-110"
+                >
+                  {clearingSamples ? "..." : "Yes"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmClearSamples(false)}
+                  className="rounded-lg px-2 py-0.5 text-slate-300 hover:text-white"
+                >
+                  No
+                </button>
+              </div>
+            )}
+          </div>
 
       {/* Feed List */}
       {filteredEntries.length === 0 ? (
@@ -269,6 +298,8 @@ export function UpdateFeed({ entries }: UpdateFeedProps) {
               </article>
             );
           })}
+        </div>
+      )}
         </div>
       )}
     </section>

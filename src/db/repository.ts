@@ -4,7 +4,7 @@ import { neon } from "@neondatabase/serverless";
 import { asc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/neon-http";
 import * as schema from "./schema";
-import { type Brother, SEED_UPDATES } from "./seed-data";
+import type { Brother } from "./seed-data";
 
 export type { Brother };
 
@@ -136,34 +136,6 @@ function getSqliteDb(): SqliteDatabase {
     );
   `);
 
-  const seeded = db
-    .prepare("SELECT value FROM app_meta WHERE key = ?")
-    .get("seeded") as { value?: string } | undefined;
-
-  if (!seeded) {
-    const countRow = db
-      .prepare("SELECT COUNT(*) as total FROM sunday_updates")
-      .get() as { total: number };
-
-    if (Number(countRow.total) === 0) {
-      const insertStmt = db.prepare(
-        "INSERT INTO sunday_updates (brother, sunday_date, amount_pence, note, is_sample) VALUES (?, ?, ?, ?, 1)"
-      );
-      for (const item of SEED_UPDATES) {
-        insertStmt.run(
-          item.brother,
-          item.sundayDate,
-          item.amountPence,
-          item.note
-        );
-      }
-    }
-
-    db.prepare(
-      "INSERT OR IGNORE INTO app_meta (key, value) VALUES (?, ?)"
-    ).run("seeded", "true");
-  }
-
   globalForDb.__cashWarSqlite = db;
   return db;
 }
@@ -176,7 +148,7 @@ function getNeonDrizzle(databaseUrl: string) {
 async function ensureNeonInitialized(databaseUrl: string): Promise<void> {
   if (!globalForDb.__cashWarNeonInit) {
     globalForDb.__cashWarNeonInit = (async () => {
-      const { sql, db } = getNeonDrizzle(databaseUrl);
+      const { sql } = getNeonDrizzle(databaseUrl);
 
       await sql`
         CREATE TABLE IF NOT EXISTS sunday_updates (
@@ -196,35 +168,6 @@ async function ensureNeonInitialized(databaseUrl: string): Promise<void> {
           value TEXT NOT NULL
         )
       `;
-
-      const seededRow = await db
-        .select()
-        .from(schema.appMeta)
-        .where(eq(schema.appMeta.key, "seeded"));
-
-      if (seededRow.length === 0) {
-        const existing = await db
-          .select({ id: schema.sundayUpdates.id })
-          .from(schema.sundayUpdates)
-          .limit(1);
-
-        if (existing.length === 0) {
-          await db.insert(schema.sundayUpdates).values(
-            SEED_UPDATES.map((item) => ({
-              brother: item.brother,
-              sundayDate: item.sundayDate,
-              amountPence: item.amountPence,
-              note: item.note,
-              isSample: true,
-            }))
-          );
-        }
-
-        await db
-          .insert(schema.appMeta)
-          .values({ key: "seeded", value: "true" })
-          .onConflictDoNothing();
-      }
     })().catch((err) => {
       globalForDb.__cashWarNeonInit = undefined;
       throw err;

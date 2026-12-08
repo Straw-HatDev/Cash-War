@@ -10,6 +10,8 @@ import {
   type ReactNode,
 } from "react";
 import type { StorageMode, SundayUpdateRecord } from "@/db/repository";
+import { getNorthernIrelandTimeInfo } from "@/lib/format";
+import { NotSundayPopup } from "./NotSundayPopup";
 import { SundayUpdateModal } from "./SundayUpdateModal";
 
 interface CashWarContextValue {
@@ -38,6 +40,7 @@ export function CashWarProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isNotSundayOpen, setIsNotSundayOpen] = useState(false);
   const [editingEntry, setEditingEntry] = useState<SundayUpdateRecord | null>(
     null
   );
@@ -92,6 +95,11 @@ export function CashWarProvider({ children }: { children: ReactNode }) {
   );
 
   const openCreateModal = useCallback(() => {
+    const { isSunday } = getNorthernIrelandTimeInfo();
+    if (!isSunday) {
+      setIsNotSundayOpen(true);
+      return;
+    }
     setEditingEntry(null);
     setIsModalOpen(true);
   }, []);
@@ -141,6 +149,10 @@ export function CashWarProvider({ children }: { children: ReactNode }) {
     <CashWarContext.Provider value={value}>
       {children}
       <SundayUpdateModal />
+      <NotSundayPopup
+        isOpen={isNotSundayOpen}
+        onClose={() => setIsNotSundayOpen(false)}
+      />
       {toast && (
         <div
           role="status"

@@ -135,8 +135,8 @@ export default function RulesPage() {
           {[
             {
               step: "01",
-              title: "Sunday Check-In",
-              desc: "Every Sunday, both Luke and Dylan total up the cash (£) earned over the past week from independent hustles.",
+              title: "Sunday Check-In (NI Time)",
+              desc: "Submissions open exclusively on Sundays in Northern Ireland time (00:00–23:59 Europe/London) so both brothers log their weekly £ haul together.",
             },
             {
               step: "02",

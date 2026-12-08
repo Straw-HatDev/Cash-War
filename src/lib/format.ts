@@ -81,8 +81,55 @@ export function formatChartLabel(isoDate: string): string {
   return shortDateFormatter.format(date);
 }
 
+export interface NorthernIrelandTimeInfo {
+  isSunday: boolean;
+  weekday: string;
+  isoDate: string;
+  formattedTime: string;
+}
+
+const niFormatter = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/London",
+  weekday: "long",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+  timeZoneName: "short",
+});
+
+export function getNorthernIrelandTimeInfo(
+  now = new Date()
+): NorthernIrelandTimeInfo {
+  const parts = niFormatter.formatToParts(now);
+  const map: Record<string, string> = {};
+  for (const part of parts) {
+    if (part.type !== "literal") {
+      map[part.type] = part.value;
+    }
+  }
+
+  const weekday = map.weekday ?? "";
+  const year = map.year ?? "1970";
+  const month = map.month ?? "01";
+  const day = map.day ?? "01";
+  const hour = map.hour ?? "00";
+  const minute = map.minute ?? "00";
+  const tzName = map.timeZoneName ?? "GMT";
+
+  return {
+    isSunday: weekday === "Sunday",
+    weekday,
+    isoDate: `${year}-${month}-${day}`,
+    formattedTime: `${weekday}, ${hour}:${minute} ${tzName}`,
+  };
+}
+
 export function getMostRecentSunday(referenceDate = new Date()): string {
-  const local = new Date(
+  const ni = getNorthernIrelandTimeInfo(referenceDate);
+  const local = parseIsoDateLocal(ni.isoDate) ?? new Date(
     referenceDate.getFullYear(),
     referenceDate.getMonth(),
     referenceDate.getDate()
